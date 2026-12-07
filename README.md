@@ -1,40 +1,40 @@
-# Compilador ObsAct 🏠
+# Compilador ObsAct
 
-Este projeto é um analisador sintático e transpilador desenvolvido em Python para a linguagem **ObsAct** (linguagem de automação de dispositivos inteligentes), como parte do Trabalho Final da disciplina de Compiladores (INF1022 - 2026.1).
+Trabalho final de Compiladores (INF1022, PUC-Rio, 2026.1), feito em dupla.
 
-O compilador lê um código escrito na sintaxe do ObsAct e gera o código equivalente em **C**, mantendo as inicializações, condições, lógicas e chamadas de ação.
+O ObsAct é uma linguagem pequena para automação de casa inteligente: você declara os dispositivos, escreve as condições e manda ligar, desligar ou avisar alguma coisa. A gente escreveu o analisador léxico e o sintático em Python, com a biblioteca SLY, e um transpilador que transforma o programa em código C.
 
-## 🚀 Funcionalidades
+## O que a linguagem aceita
 
-- **Mapeamento de Dispositivos e Variáveis:** O código reconhece declarações dinâmicas e inicializa variáveis com `0` por padrão.
-- **Estruturas Condicionais e Lógicas:** Suporta blocos `se / entao / senao` aninhados e cadeias de condições com `&&`.
-- **Comandos de Ação Padrão:** Implementa `ligar`, `desligar`, `verificar` e envio de `alerta`.
-- **(Extra) Ação de Agendamento:** Permite agendar execuções em horas específicas (ex: `agendar Celular 07:00`).
-- **(Extra) Ação Física:** Comando `fechar` para dispositivos como portas e cortinas.
-- **(Extra) Envio de Alertas em Lote:** Permite envio de `alerta` em broadcast usando `para todos: ...`.
+- declaração de dispositivos e variáveis (que começam em 0)
+- `se / entao / senao`, inclusive um dentro do outro, e condições ligadas com `&&`
+- as ações `ligar`, `desligar`, `verificar` e `alerta`
 
-## 🛠️ Como Executar
+Além do que o enunciado pedia, adicionamos:
 
-### Pré-requisitos
-- **Python 3.x**
-- Biblioteca **SLY**: `pip install sly`
-- Compilador **GCC** (para compilar o arquivo C resultante)
+- `agendar`, para rodar uma ação num horário (`agendar Celular 07:00`)
+- `fechar`, para portas e cortinas
+- `para todos: ...`, que manda o mesmo alerta para todos os dispositivos
 
-### Passos
+## Como rodar
 
-1. Edite o arquivo `teste.obsact` com os comandos desejados na linguagem ObsAct.
-2. No terminal, execute o compilador:
-   ```bash
-   python main.py
-   ```
-3. O transpilador lerá o arquivo `.obsact` e gerará automaticamente um arquivo `saida.c` com o código traduzido.
-4. Compile o código C gerado e execute-o:
-   ```bash
-   gcc saida.c -o saida
-   .\saida.exe  # No Windows
-   ./saida      # No Linux / Mac
-   ```
+Precisa de Python 3, da SLY (`pip install sly`) e do GCC.
 
-## 🧑‍💻 Autores
-- Victor Hugo Moreira Brito (2421278)
-- Rafaela Bessa Garcia de Oliveira (2420043)
+```bash
+python main.py        # lê o teste.obsact e gera o saida.c
+gcc saida.c -o saida
+./saida               # no Windows: .\saida.exe
+```
+
+Para testar outro programa, é só editar o `teste.obsact`.
+
+## Arquivos
+
+- `obsact_lexer.py`: analisador léxico
+- `obsact_parser.py`: analisador sintático
+- `obsact_transpiler.py`: geração do código C
+- `main.py`: junta as três partes
+
+## Autores
+
+Victor Hugo Moreira Brito e Rafaela Bessa
